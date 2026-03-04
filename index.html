@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뉴브랜드마케팅 | 공급사·인플루언서 공동구매 B2B 협업</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    :root {
+      --color-bg: #f8fafc;
+      --color-white: #ffffff;
+      --color-text: #0f172a;
+      --color-text-muted: #475569;
+      --color-border: #e2e8f0;
+      --color-accent: #1e40af;
+      --color-accent-hover: #1e3a8a;
+      --color-accent-light: #eff6ff;
+      --max-width: 1000px;
+      --section-padding: 64px 24px;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* ========== 헤더 ========== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      color: var(--color-accent);
+    }
+
+    .header-cta {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: white;
+    }
+
+    .btn--primary:hover {
+      background: var(--color-accent-hover);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+    }
+
+    .btn--outline:hover {
+      background: var(--color-accent-light);
+    }
+
+    /* ========== 1. 히어로 ========== */
+    .hero {
+      padding: 80px 24px 72px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--color-text);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* ========== 2. 왜 브랜드 매출이 만들어지는가 ========== */
+    .section {
+      padding: var(--section-padding);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--color-text);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      background: var(--color-accent-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* ========== 3. BEFORE & AFTER 비교 ========== */
+    .before-after {
+      padding: var(--section-padding);
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .before-after-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .compare-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      background: var(--color-white);
+    }
+
+    .compare-card--before {
+      border-left: 3px solid #94a3b8;
+    }
+
+    .compare-card--after {
+      border-left: 3px solid var(--color-accent);
+      background: var(--color-accent-light);
+    }
+
+    .compare-card-head {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: var(--color-text-muted);
+    }
+
+    .compare-card--after .compare-card-head {
+      color: var(--color-accent);
+    }
+
+    .compare-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--color-text);
+    }
+
+    .compare-card-list {
+      list-style: none;
+    }
+
+    .compare-card-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .compare-card-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .compare-card--before .compare-card-list li::before {
+      background: #94a3b8;
+    }
+
+    .compare-card--after .compare-card-list li::before {
+      background: var(--color-accent);
+    }
+
+    /* ========== 실제 협업 사례 ========== */
+    .cases {
+      padding: var(--section-padding);
+      background: var(--color-bg);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .case-card-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-accent);
+      display: inline-block;
+    }
+
+    .case-card-block {
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .case-card-block strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .case-card-metrics {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+
+    .case-metric {
+      font-size: 13px;
+      color: var(--color-text);
+    }
+
+    .case-metric-num {
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-right: 4px;
+    }
+
+    /* ========== 상황별 문의 경로 안내 ========== */
+    .inquiry {
+      padding: var(--section-padding);
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .inquiry-intro {
+      text-align: center;
+      font-size: 14px;
+      color: var(--color-text-muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .inquiry-list {
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .inquiry-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px 20px;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+    }
+
+    .inquiry-channel {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .inquiry-body {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    .inquiry-purpose {
+      margin-bottom: 6px;
+      color: var(--color-text);
+    }
+
+    .inquiry-highlight {
+      color: var(--color-accent);
+      font-weight: 800;
+      font-size: 1.05em;
+      letter-spacing: -0.02em;
+    }
+
+    .inquiry-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .inquiry-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .inquiry-item {
+        padding: 16px 18px;
+      }
+    }
+
+    /* ========== 4. 공급사 섹션 ========== */
+    .block-section {
+      padding: var(--section-padding);
+    }
+
+    .block-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--color-text);
+    }
+
+    .point-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .point-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .point-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 50%;
+    }
+
+    #form-supplier,
+    #form-influencer {
+      scroll-margin-top: 70px;
+    }
+
+    .form-box {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      max-width: 480px;
+    }
+
+    .form-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--color-text);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: var(--color-white);
+      color: var(--color-text);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 2px var(--color-accent-light);
+    }
+
+    .field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      margin-top: 20px;
+    }
+
+    /* ========== 5. 인플루언서 섹션 (구조 설명용) ========== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ========== 6. 협업 프로세스 ========== */
+    .process {
+      padding: var(--section-padding);
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      position: relative;
+      margin-top: 32px;
+    }
+
+    .process-steps::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: 8.33%;
+      right: 8.33%;
+      height: 2px;
+      background: var(--color-border);
+      z-index: 0;
+    }
+
+    .process-step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .process-num {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      background: var(--color-accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .process-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .process-desc {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      line-height: 1.45;
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+
+    /* ========== 7. FAQ ========== */
+    .faq {
+      padding: var(--section-padding);
+    }
+
+    .faq-list {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: none;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .faq-q:hover {
+      color: var(--color-accent);
+    }
+
+    .faq-q::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .faq-item.is-open .faq-q::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      padding: 0 0 18px 0;
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-item.is-open .faq-a {
+      display: block;
+    }
+
+    /* ========== 8. 마지막 CTA ========== */
+    .cta-final {
+      padding: 72px 24px;
+      text-align: center;
+      background: var(--color-accent-light);
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ========== 9. 참여 신청(통합 폼) ========== */
+    .apply {
+      padding: var(--section-padding);
+      background: var(--color-white);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .apply-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--color-text);
+    }
+
+    .apply-desc {
+      text-align: center;
+      font-size: 14px;
+      color: var(--color-text-muted);
+      margin-bottom: 28px;
+    }
+
+    .apply-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px 24px 28px;
+    }
+
+    .apply-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 20px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .apply-toggle-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .apply-toggle-btn.is-active {
+      background: #166534;
+      color: #ffffff;
+      box-shadow: 0 6px 12px rgba(22, 101, 52, 0.25);
+    }
+
+    .apply-form {
+      margin-top: 4px;
+    }
+
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+      margin-bottom: 10px;
+    }
+
+    .field-required {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .apply-inner {
+        padding: 20px 18px 24px;
+      }
+
+      .apply-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cta-final-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+      color: var(--color-text);
+    }
+
+    .cta-final-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* ========== 푸터 ========== */
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ========== 반응형 ========== */
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .before-after-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .process-steps::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-cta {
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .section,
+      .block-section,
+      .faq {
+        padding: 48px 20px;
+      }
+
+      .hero {
+        padding: 56px 20px 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-inner wrap">
+      <div class="logo">뉴브랜드마케팅</div>
+      <div class="header-cta">
+        <a href="#apply-form" class="btn btn--primary">공급사 제안서 제출</a>
+        <a href="#apply-form" class="btn btn--outline">인플루언서 협업 신청서 제출</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="hero-title">공급사·인플루언서를 위한<br />구조 설계형 공동구매 운영 파트너</h1>
+        <p class="hero-desc">
+          매출이 나는 채널 매칭, 재진행 구조 설계, 일정·CS·정산까지 통합 관리하는 기업형 공동구매 중개 시스템입니다.
+        </p>
+        <div class="hero-cta">
+          <a href="#apply-form" class="btn btn--primary">공급사 제안서 제출</a>
+          <a href="#apply-form" class="btn btn--outline">인플루언서 협업 신청서 제출</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 왜 브랜드 매출이 만들어지는가 -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <h2 class="section-title">왜 브랜드 매출이 만들어지는가</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3 class="card-title">데이터 기반 인플루언서 매칭 시스템</h3>
+            <p class="card-desc">카테고리·타깃·전환 성과 데이터를 기반으로 매출이 나는 채널을 매칭합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔗</div>
+            <h3 class="card-title">카테고리 특화 벤더 네트워크</h3>
+            <p class="card-desc">건강식품, 리빙, 유아·키즈, 시즌성 소비재 등 검증된 공급사 풀을 운영합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3 class="card-title">일정·CS·정산까지 관리하는 통합 운영 구조</h3>
+            <p class="card-desc">캠페인 일정, 고객 대응, 정산까지 한 곳에서 관리해 운영 부담을 줄입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BEFORE & AFTER 비교 -->
+    <section class="section before-after" id="before-after">
+      <div class="wrap">
+        <h2 class="section-title">BEFORE &amp; AFTER</h2>
+        <p class="section-desc" style="text-align:center; color:var(--color-text-muted); font-size:14px; margin-bottom:32px; max-width:560px; margin-left:auto; margin-right:auto;">
+          공급사가 벤더 매칭 시스템 도입 전·후의 운영 구조 차이입니다.
+        </p>
+        <div class="before-after-grid">
+          <div class="compare-card compare-card--before">
+            <div class="compare-card-head">Before</div>
+            <h3 class="compare-card-title">시스템 도입 전</h3>
+            <ul class="compare-card-list">
+              <li>인플루언서 채널 탐색·검증을 자사에서 수행해 인력·시간 소모</li>
+              <li>매칭·계약·정산이 채널별로 분산되어 운영 부담 가중</li>
+              <li>전환 성과 데이터 없이 단가·수량만 협의하는 비체계적 구조</li>
+              <li>재진행·스케일 설계 없이 1회성 거래에 그치는 경우 다수</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-card--after">
+            <div class="compare-card-head">After</div>
+            <h3 class="compare-card-title">시스템 도입 후</h3>
+            <ul class="compare-card-list">
+              <li>데이터 기반 매칭 시스템으로 검증된 채널만 연결·운영 리소스 절감</li>
+              <li>일정·CS·정산이 한 플랫폼에 통합된 구조로 관리 부담 감소</li>
+              <li>전환율·재진행 데이터 기반 조건 설계로 매출 예측·계획 가능</li>
+              <li>재진행율 높은 캠페인 구조로 단기 매출을 지속 매출로 전환</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-1. 실제 협업 사례 -->
+    <section class="section cases" id="cases">
+      <div class="wrap">
+        <h2 class="section-title">실제 협업 사례</h2>
+        <p class="section-desc" style="text-align:center; color:var(--color-text-muted); font-size:14px; margin-bottom:32px; max-width:560px; margin-left:auto; margin-right:auto;">
+          감성 후기가 아닌 성과 중심 사례입니다. 협업 전 문제, 도입 후 개선, 수치 기반 결과를 정리했습니다.
+        </p>
+        <div class="cases-grid">
+          <article class="case-card">
+            <span class="case-card-tag">건강식품 · 공급사</span>
+            <div class="case-card-block">
+              <strong>협업 전 문제</strong>
+              단일 채널 의존으로 매출 변동이 크고, 인플루언서 검증·계약·정산을 자사에서 처리해 운영 인력이 과다 투입되고 있었음.
+            </div>
+            <div class="case-card-block">
+              <strong>협업 후 개선 결과</strong>
+              데이터 기반으로 전환 성과가 검증된 채널만 매칭하고, 일정·CS·정산을 플랫폼에서 통합 관리해 담당 업무가 약 60% 감소.
+            </div>
+            <div class="case-card-metrics">
+              <span class="case-metric"><span class="case-metric-num">캠페인 1회</span>기준 매출 2,800만 원</span>
+              <span class="case-metric"><span class="case-metric-num">전환율 11%</span>업계 평균 대비 상위</span>
+              <span class="case-metric"><span class="case-metric-num">재진행 2회</span>동일 제품 추가 진행</span>
+            </div>
+          </article>
+          <article class="case-card">
+            <span class="case-card-tag">리빙 · 공급사</span>
+            <div class="case-card-block">
+              <strong>협업 전 문제</strong>
+              여러 인플루언서와 개별 계약·정산을 하다 보니 미수금 리스크와 정산 지연이 반복되었고, 전환 데이터 없이 단가만 협의하는 구조.
+            </div>
+            <div class="case-card-block">
+              <strong>협업 후 개선 결과</strong>
+              통합 정산 구조와 정해진 정산 주기로 미수·지연이 해소되었고, 전환율·재구매 데이터를 반영한 조건 설계로 마진과 수량 계획이 수립 가능해짐.
+            </div>
+            <div class="case-card-metrics">
+              <span class="case-metric"><span class="case-metric-num">2개월 누적</span>3,200만 원</span>
+              <span class="case-metric"><span class="case-metric-num">정산 주기</span>캠페인 종료 후 14일</span>
+              <span class="case-metric"><span class="case-metric-num">채널 3개</span>동시 매칭 운영</span>
+            </div>
+          </article>
+          <article class="case-card">
+            <span class="case-card-tag">유아/키즈 · 공급사</span>
+            <div class="case-card-block">
+              <strong>협업 전 문제</strong>
+              타깃(부모·유아)에 맞는 인플루언서를 직접 찾기 어렵고, 1회성 라이브에 그쳐 재고·재진행 구조를 만들지 못함.
+            </div>
+            <div class="case-card-block">
+              <strong>협업 후 개선 결과</strong>
+              카테고리 특화 벤더 풀에서 유아/키즈 검증 채널만 매칭하고, 캠페인 일정·재진행 옵션을 함께 설계해 동일 제품 3회 연속 진행까지 확정.
+            </div>
+            <div class="case-card-metrics">
+              <span class="case-metric"><span class="case-metric-num">평균 전환율 9%</span>카테고리 평균 대비</span>
+              <span class="case-metric"><span class="case-metric-num">3회 재진행</span>동일 상품 시리즈</span>
+              <span class="case-metric"><span class="case-metric-num">객단가 4.2만 원</span>리빙·유아 풀 평균</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-2. 협업 진행 프로세스 -->
+    <section class="process" id="process">
+      <div class="wrap">
+        <h2 class="section-title">협업 진행 프로세스</h2>
+        <p class="section-desc" style="text-align:center; color:var(--color-text-muted); font-size:14px; margin-bottom:32px; max-width:560px; margin-left:auto; margin-right:auto;">
+          제안 접수부터 정산까지의 단계별 진행 흐름입니다.
+        </p>
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-num">1</div>
+            <div class="process-label">제품 검토</div>
+            <div class="process-desc">제안서·제품 정보를 검토하고 협업 가능 여부를 판단합니다.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">2</div>
+            <div class="process-label">구조 설계</div>
+            <div class="process-desc">판매 구조, 마진·수수료, 수량·일정을 함께 설계합니다.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">3</div>
+            <div class="process-label">인플루언서 매칭</div>
+            <div class="process-desc">데이터 기반으로 적합한 채널을 매칭합니다.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">4</div>
+            <div class="process-label">일정 확정</div>
+            <div class="process-desc">캠페인 일정과 운영 방식(라이브·링크 등)을 확정합니다.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">5</div>
+            <div class="process-label">운영 관리</div>
+            <div class="process-desc">주문·발송·CS·이슈를 플랫폼에서 통합 관리합니다.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">6</div>
+            <div class="process-label">정산</div>
+            <div class="process-desc">정해진 주기에 따라 정산 및 리포트를 진행합니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-3. 상황별 문의 경로 안내 -->
+    <section class="section inquiry" id="inquiry">
+      <div class="wrap">
+        <h2 class="section-title">상황별 문의 경로 안내</h2>
+        <p class="inquiry-intro">문의 유형에 맞는 접수 경로를 안내합니다.<br />공식 제안·협업 신청은 제안 폼 또는 이메일을 이용해 주세요.</p>
+        <div class="inquiry-list">
+          <div class="inquiry-item">
+            <div class="inquiry-channel">카카오톡</div>
+            <div class="inquiry-body">
+              <div class="inquiry-purpose"><span class="inquiry-highlight">뉴브랜드공구</span><br />· 빠른 상담용 채널입니다.</div>
+              <div>단순 문의·진행 건 연락·일정 확인 등 실시간 대응 시 이용해 주세요.</div>
+            </div>
+          </div>
+          <div class="inquiry-item">
+            <div class="inquiry-channel">제안 폼</div>
+            <div class="inquiry-body">
+              <div class="inquiry-purpose">공급사·인플루언서 <strong>공식 접수 경로</strong>입니다.</div>
+              <div>제안서·협업 신청서 제출 시 사용하며, 검토 후 연락드립니다.</div>
+            </div>
+          </div>
+          <div class="inquiry-item">
+            <div class="inquiry-channel">이메일</div>
+            <div class="inquiry-body">
+              <div class="inquiry-purpose"><strong>sangig124@naver.com</strong><br />· 서류·제안서 접수용입니다.</div>
+              <div>제안서·사업자 정보·상품 시트 등 문서 접수 시 해당 주소로 발송해 주세요.</div>
+            </div>
+          </div>
+        </div>
+        <p class="inquiry-note">평균 회신 시간: 영업일 기준 1~2일 이내 답변드립니다.<br />모든 협업 문의는 내부 검토 프로세스를 거쳐 진행됩니다.</p>
+      </div>
+    </section>
+
+    <!-- 4. 공급사/인플루언서 구조 설명 (텍스트) -->
+    <section class="block-section">
+      <div class="wrap two-col">
+        <div>
+          <h2 class="block-title">공급사를 위한 협업 구조</h2>
+          <ul class="point-list">
+            <li>타겟 맞춤 인플루언서 매칭</li>
+            <li>한정 기간 집중 판매 캠페인</li>
+            <li>운영 전 과정 지원</li>
+            <li>투명한 정산 구조</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="block-title">인플루언서를 위한 수익 구조</h2>
+          <ul class="point-list">
+            <li>검증된 제품만 매칭</li>
+            <li>반복 가능한 공동구매 수익 구조</li>
+            <li>일정 및 운영 지원</li>
+            <li>투명한 수수료 체계</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <h2 class="section-title">자주 묻는 질문</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">최소 수량 조건은?</button>
+            <div class="faq-a">카테고리와 제품에 따라 상이합니다. 제안서 제출 후 담당자가 조건을 안내드립니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">단독 진행 가능 여부?</button>
+            <div class="faq-a">단일 인플루언서 단독 진행도 가능하며, 다수 채널 동시 진행도 지원합니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">정산 주기?</button>
+            <div class="faq-a">캠페인 종료 후 정해진 정산 주기에 따라 투명하게 정산됩니다. 구체 주기는 협의 시 안내드립니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">재진행 조건?</button>
+            <div class="faq-a">첫 캠페인 성과를 바탕으로 재진행 여부와 조건을 협의합니다. 재진행율이 높은 구조로 운영하고 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 참여 신청(통합 폼) -->
+    <section class="apply" id="apply-form">
+      <div class="wrap">
+        <h2 class="apply-title">참여 신청</h2>
+        <p class="apply-desc">아래 폼에서 본인 유형(인플루언서 / 제조사)을 선택하고 정보를 입력해 주세요.</p>
+        <div class="apply-inner">
+          <div class="apply-toggle" role="tablist" aria-label="참여 유형 선택">
+            <button type="button" class="apply-toggle-btn is-active" data-type="influencer" aria-pressed="true">
+              인플루언서
+            </button>
+            <button type="button" class="apply-toggle-btn" data-type="supplier" aria-pressed="false">
+              제조사 / 공급사
+            </button>
+          </div>
+          <form id="applyForm" class="apply-form">
+            <input type="hidden" id="apply-type" name="apply_type" value="인플루언서" />
+            <div class="apply-grid">
+              <div class="field">
+                <label for="a-name">이름 / 담당자<span class="field-required">*</span></label>
+                <input type="text" id="a-name" name="from_name" required placeholder="이름 또는 담당자명" />
+              </div>
+              <div class="field">
+                <label for="a-email">이메일<span class="field-required">*</span></label>
+                <input type="email" id="a-email" name="reply_to" required placeholder="example@email.com" />
+              </div>
+              <div class="field">
+                <label for="a-phone">연락처<span class="field-required">*</span></label>
+                <input type="text" id="a-phone" name="전화" required placeholder="010-0000-0000" />
+              </div>
+              <div class="field">
+                <label for="a-brand">브랜드 / 회사명<span class="field-required">*</span></label>
+                <input type="text" id="a-brand" name="회사" required placeholder="브랜드 또는 회사명" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="a-message">소개 및 문의 내용<span class="field-required">*</span></label>
+              <textarea
+                id="a-message"
+                name="message"
+                required
+                placeholder="채널 규모, 제품 종류, 희망 조건 등 자유롭게 작성해 주세요."
+              ></textarea>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn--primary" style="width: 100%;">참여 신청하기</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© <span id="year"></span> 뉴브랜드마케팅. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // EmailJS 초기화
+    (function () {
+      if (window.emailjs) {
+        emailjs.init("R1yU7aRoY9OKD0rV7");
+      }
+    })();
+
+    // 참여 유형 토글
+    (function () {
+      var typeInput = document.getElementById("apply-type");
+      var typeButtons = document.querySelectorAll(".apply-toggle-btn");
+
+      typeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          typeButtons.forEach(function (b) {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          this.classList.add("is-active");
+          this.setAttribute("aria-pressed", "true");
+
+          var t = this.getAttribute("data-type");
+          typeInput.value = t === "influencer" ? "인플루언서" : "제조사/공급사";
+        });
+      });
+    })();
+
+    // 통합 참여 신청 폼 -> EmailJS 전송
+    document.getElementById("applyForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (!window.emailjs) {
+        console.error("EmailJS 라이브러리를 불러오지 못했습니다.");
+        return;
+      }
+
+      var form = e.target;
+
+      emailjs
+        .sendForm("service_w906my2", "template_iqxepon", form)
+        .then(function () {
+          alert("문의가 정상적으로 전송되었습니다.");
+          form.reset();
+          document.getElementById("apply-type").value = "인플루언서";
+          document.querySelectorAll(".apply-toggle-btn").forEach(function (btn) {
+            var isInfluencer = btn.getAttribute("data-type") === "influencer";
+            btn.classList.toggle("is-active", isInfluencer);
+            btn.setAttribute("aria-pressed", isInfluencer ? "true" : "false");
+          });
+        })
+        .catch(function (error) {
+          console.error("EmailJS 전송 실패:", error);
+        });
+    });
+
+    document.querySelectorAll(".faq-q").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = this.closest(".faq-item");
+        var wasOpen = item.classList.contains("is-open");
+        document.querySelectorAll(".faq-item").forEach(function (el) { el.classList.remove("is-open"); });
+        if (!wasOpen) item.classList.add("is-open");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
