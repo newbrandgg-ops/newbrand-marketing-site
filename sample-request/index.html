@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>샘플 신청 | 뉴브랜드 마케팅</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+emailjs.init("R1yU7aRoY9OKD0rV7");
+})();
+
+function sendMail(e){
+e.preventDefault();
+
+emailjs.send("service_w906my2","template_iqxepon",{
+apply_type: document.getElementById("apply_type").value,
+from_name: document.getElementById("name").value,
+reply_to: document.getElementById("email").value,
+phone: document.getElementById("phone").value,
+recipient_name: document.getElementById("recipient").value,
+zipcode: document.getElementById("zipcode").value,
+address1: document.getElementById("address1").value,
+address2: document.getElementById("address2").value,
+message: document.getElementById("message").value
+}).then(function(){
+
+alert("샘플 신청이 접수되었습니다!");
+
+document.getElementById("form").reset();
+
+});
+}
+</script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+padding:40px;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>샘플 신청</h1>
+
+<form id="form" onsubmit="sendMail(event)">
+
+<select id="apply_type">
+<option value="유튜버">유튜버</option>
+<option value="인플루언서">인플루언서</option>
+</select>
+
+<input id="name" placeholder="이름 / 채널명">
+
+<input id="email" placeholder="이메일">
+
+<input id="phone" placeholder="전화번호">
+
+<input id="recipient" placeholder="수령인 이름">
+
+<input id="zipcode" placeholder="우편번호">
+
+<input id="address1" placeholder="주소">
+
+<input id="address2" placeholder="상세주소">
+
+<textarea id="message" placeholder="채널 소개 및 요청사항"></textarea>
+
+<button type="submit">샘플 신청하기</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
